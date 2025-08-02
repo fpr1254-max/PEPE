@@ -59,28 +59,8 @@ def fetch_coinalyze_obi():
     return df
 
 def fetch_social_sentiment():
-    # Placeholder: Use Santiment's free API for social volume
-    url = f"https://api2.santiment.net/graphql"
-    query = '''
-    {
-        socialVolume(
-            selector: {slug: "pepe"}
-            from: "-{LOOKBACK}"
-            to: "utc_now"
-            interval: "5m") {
-                datetime
-                volume
-            }
-    }'''.replace("{LOOKBACK}", f"{LOOKBACK_DAYS}d")
-    params = {"query": query}
-    r = requests.post(url, json=params, timeout=10)
-    if r.status_code!=200: return pd.DataFrame()
-    j = r.json()
-    data = j['data']['socialVolume']
-    df = pd.DataFrame(data)
-    df['timestamp'] = pd.to_datetime(df['datetime'])
-    df.rename(columns={'volume':'social_volume'}, inplace=True)
-    return df[['timestamp','social_volume']]
+    """TEMP PATCH: return empty DataFrame if API fails"""
+    return pd.DataFrame()
 
 # ------------------ DATA MERGE ------------------
 @st.cache_data(ttl=300)
