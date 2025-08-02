@@ -84,6 +84,13 @@ def compute_z(df, col):
 
 # ------------------ MAIN ------------------
 df = get_merged_data()
+
+# ----------- Fallback columns (키 없을 때) ----------------
+for col in ['funding_rate', 'whale_inflow', 'social_volume', 'obi']:
+    if col not in df.columns:
+        df[col] = 0
+# -----------------------------------------------------------
+
 if df.empty:
     st.warning("No data available. Check API keys.")
     st.stop()
